@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Музыкальные инструменты Казахстана</title>
+<style>
+  :root{
+  /* Палитра */
+  --purple:#392f5a;
+  --orange:#ff8811;
+  --yellow:#f4d06f;
+  --cream:#fff8f0;
+  --teal:#9dd9d2;
+
+  /* Тёмные фоны на основе фиолетового */
+  --bg:#1a1530;
+  --bg2:#211a3b;
+  --card:#2a2247;
+  --line:#392f5a;
+
+  --text:#fff8f0;
+  --text2:rgba(255,248,240,.82);
+  --muted:#9dd9d2;
+  --accent:#f4d06f;
+  --hot:#ff8811;
+}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.75}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1000px;margin:0 auto;padding:0 20px}
+  .hidden{display:none !important}
+
+  /* Шапка */
+  header{position:sticky;top:0;z-index:10;background:rgba(14,13,18,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{color:var(--accent);font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase}
+  .nav ul{display:flex;gap:26px;list-style:none;font-family:Arial,sans-serif;font-size:.9rem}
+  .nav ul a{color:var(--muted);transition:.2s}
+  .nav ul a:hover{color:var(--royal);color:#98a8ec}
+
+  /* Главная: герой */
+  .hero{min-height:72vh;display:flex;align-items:center;text-align:center;
+    background:
+      radial-gradient(circle at 50% 25%,rgba(9,12,155,.45),transparent 60%),
+      radial-gradient(circle at 80% 80%,rgba(61,82,213,.12),transparent 50%),
+      var(--bg);
+    border-bottom:1px solid var(--line)}
+  .hero small{color:var(--accent);letter-spacing:.35em;text-transform:uppercase;font-family:Arial,sans-serif;font-size:.8rem}
+  .hero h1{font-size:clamp(2.2rem,6vw,4.2rem);margin:18px 0;line-height:1.15;font-weight:normal;color:var(--ivory)}
+  .hero h1 span{color:var(--accent)}
+  .hero p{max-width:640px;margin:0 auto 32px;color:var(--muted);font-size:1.1rem}
+  .btn{display:inline-block;padding:13px 32px;border:1px solid var(--accent);color:var(--accent);
+    font-family:Arial,sans-serif;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
+  .btn:hover{background:var(--royal);border-color:var(--royal);color:var(--ivory)}
+
+  section.block{padding:90px 0}
+  .title{text-align:center;margin-bottom:50px}
+  .title h2{font-size:2.1rem;font-weight:normal}
+  .title .bar{width:60px;height:2px;background:var(--accent);margin:16px auto 0}
+  .lead{max-width:760px;margin:0 auto 50px;color:var(--text2);text-align:center}
+
+  /* История */
+  #history{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .timeline{max-width:760px;margin:0 auto;padding-left:30px;border-left:1px solid var(--line)}
+  .t-item{position:relative;margin-bottom:32px}
+  .t-item::before{content:"";position:absolute;left:-37px;top:9px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 0 4px var(--bg2)}
+  .t-item h3{color:var(--accent);font-weight:normal;font-size:1.15rem}
+  .t-item p{color:var(--muted)}
+
+  /* Карточки-блоки инструментов */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .card{display:block;background:var(--card);border:1px solid var(--line);padding:36px;transition:.3s;position:relative}
+  .card:hover{transform:translateY(-6px);border-color:var(--royal);box-shadow:0 12px 30px rgba(9,12,155,.25)}
+  .card .num{font-family:Arial,sans-serif;font-size:3.2rem;font-weight:bold;color:rgba(121,140,221,.28);line-height:1}
+  .tag{display:inline-block;font-family:Arial,sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--powder);margin:12px 0 6px}
+  .card h3{font-weight:normal;font-size:1.9rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+  .more{font-family:Arial,sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+
+  /* Цитата */
+  #about{background:var(--bg2);border-top:1px solid var(--line)}
+  .quote{text-align:center;max-width:760px;margin:0 auto;font-size:1.5rem;font-style:italic;color:var(--ivory)}
+  .quote span{display:block;margin-top:16px;font-size:.95rem;color:var(--accent);font-style:normal;font-family:Arial,sans-serif}
+
+  /* Страница инструмента */
+  .page{padding:50px 0 80px}
+  .back{display:inline-block;font-family:Arial,sans-serif;font-size:.85rem;color:var(--muted);margin-bottom:34px;letter-spacing:.06em;transition:.2s}
+  .back:hover{color:var(--accent)}
+  .page-head{border-bottom:1px solid var(--line);padding-bottom:36px;margin-bottom:46px}
+  .page-head h1{font-size:clamp(2.4rem,6vw,3.8rem);font-weight:normal;line-height:1.1;margin:6px 0 16px}
+  .page-head .intro{font-size:1.2rem;color:var(--text2);max-width:720px}
+  .layout{display:grid;grid-template-columns:1fr 290px;gap:50px}
+  .text h2{font-family:Arial,sans-serif;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+    font-weight:normal;margin:36px 0 10px}
+  .text h2:first-child{margin-top:0}
+  .text p{color:var(--text2);margin-bottom:14px}
+  .text blockquote{border-left:2px solid var(--royal);padding:6px 0 6px 20px;margin:22px 0;color:var(--powder);font-style:italic}
+  .facts{align-self:start;position:sticky;top:90px;background:var(--card);border:1px solid var(--line);padding:26px;font-family:Arial,sans-serif}
+  .facts h3{color:var(--accent);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:normal;margin-bottom:12px}
+  .facts div{padding:11px 0;border-top:1px solid var(--line)}
+  .facts dt{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .facts dd{font-size:.95rem;margin-top:2px;color:var(--ivory)}
+
+  .pager{display:flex;justify-content:space-between;gap:16px;margin-top:70px;padding-top:30px;border-top:1px solid var(--line)}
+  .pager a{flex:1;padding:18px 22px;background:var(--card);border:1px solid var(--line);transition:.25s}
+  .pager a:hover{border-color:var(--royal)}
+  .pager small{display:block;font-family:Arial,sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .pager strong{font-weight:normal;font-size:1.25rem;color:var(--accent)}
+  .pager .next{text-align:right}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-size:.85rem}
+
+  @media(max-width:850px){
+    .nav ul{display:none}
+    .grid{grid-template-columns:1fr}
+    .layout{grid-template-columns:1fr;gap:30px}
+    .facts{position:static}
+    section.block{padding:60px 0}
+    .card{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="nav">
+      <a href="#top" class="logo">Дала Сазы</a>
+      <ul>
+        <li><a href="#history">История</a></li>
+        <li><a href="#instruments">Инструменты</a></li>
+        <li><a href="#about">О традиции</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ГЛАВНАЯ ================= -->
+<main id="home">
+
+  <div class="hero" id="top">
+    <div class="container">
+      <small>Қазақ музыкасы</small>
+      <h1>Музыкальные инструменты <span>Казахстана</span></h1>
+      <p>Четыре инструмента, в которых звучит степь: домбра, кобыз, сыбызгы и жетыген. У каждого есть своя страница.</p>
+      <a href="#instruments" class="btn">Выбрать инструмент</a>
+    </div>
+  </div>
+
+  <section class="block" id="history">
+    <div class="container">
+      <div class="title"><h2>История</h2><div class="bar"></div></div>
+      <p class="lead">
+        Музыка была частью жизни кочевников: она сопровождала праздники и обряды и хранила память о предках.
+        Традиция была устной: песни, кюи и эпос передавались от учителя к ученику.
+      </p>
+      <div class="timeline">
+        <div class="t-item">
+          <h3>Древние истоки</h3>
+          <p>Музыкальные традиции региона связаны с культурой саков, гуннов и тюркских племён. В кочевой среде сложились струнные и духовые инструменты, дошедшие до наших дней.</p>
+        </div>
+        <div class="t-item">
+          <h3>Эпоха тюркских каганатов</h3>
+          <p>Музыка тесно связана с обрядами и верованиями. Особое место занимает кобыз, который считали проводником между людьми и миром духов.</p>
+        </div>
+        <div class="t-item">
+          <h3>Казахское ханство</h3>
+          <p>Расцветает искусство акынов, жырау и кюйши. Домбра становится главным инструментом народа, а кюй достигает высокого мастерства.</p>
+        </div>
+        <div class="t-item">
+          <h3>XIX век: золотой век кюя</h3>
+          <p>Творят Курмангазы, Даулеткерей, Таттимбет, Дина Нурпеисова. Их кюи считаются вершиной казахской инструментальной музыки.</p>
+        </div>
+        <div class="t-item">
+          <h3>XX век</h3>
+          <p>В 1934 году Ахмет Жубанов организовал оркестр народных инструментов: инструменты усовершенствовали, а музыка получила нотную запись.</p>
+        </div>
+        <div class="t-item">
+          <h3>Наше время</h3>
+          <p>Традиционные инструменты звучат на концертных сценах и в современных обработках. В Казахстане отмечают День домбры — в первое воскресенье июля.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="instruments">
+    <div class="container">
+      <div class="title"><h2>Инструменты</h2><div class="bar"></div></div>
+      <p class="lead">Нажмите на карточку, чтобы открыть страницу инструмента.</p>
+      <div class="grid">
+
+        <a class="card" href="#/dombra">
+          <div class="num">01</div>
+          <span class="tag">Струнный · щипковый</span>
+          <h3>Домбра</h3>
+          <p>Двухструнный инструмент с длинным грифом, главный инструмент казахов и символ национальной культуры.</p>
+          <span class="more">Открыть страницу →</span>
+        </a>
+
+        <a class="card" href="#/kobyz">
+          <div class="num">02</div>
+          <span class="tag">Струнный · смычковый</span>
+          <h3>Кобыз</h3>
+          <p>Древний смычковый инструмент с глубоким звуком, связанный с легендой о Коркыт-ата и шаманской традицией.</p>
+          <span class="more">Открыть страницу →</span>
+        </a>
+
+        <a class="card" href="#/sybyzgy">
+          <div class="num">03</div>
+          <span class="tag">Духовой</span>
+          <h3>Сыбызгы</h3>
+          <p>Продольная флейта с мягким, певучим тембром: инструмент пастухов и странников.</p>
+          <span class="more">Открыть страницу →</span>
+        </a>
+
+        <a class="card" href="#/zhetygen">
+          <div class="num">04</div>
+          <span class="tag">Струнный · щипковый</span>
+          <h3>Жетыген</h3>
+          <p>Семиструнная казахская арфа-цитра с подвижными подставками и прозрачным звуком.</p>
+          <span class="more">Открыть страницу →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="container">
+      <div class="title"><h2>О традиции</h2><div class="bar"></div></div>
+      <p class="quote">
+        «Кюй — это душа народа, рассказанная без слов».
+        <span>Казахская музыкальная традиция</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= СТРАНИЦА: ДОМБРА ================= -->
+<main class="page hidden" id="page-dombra">
+  <div class="container">
+    <a href="#instruments" class="back">← Все инструменты</a>
+    <div class="page-head">
+      <span class="tag">Струнный · щипковый</span>
+      <h1>Домбра</h1>
+      <p class="intro">Самый известный и любимый инструмент казахов. Без неё не обходятся ни праздник, ни состязание акынов, ни концерт народной музыки.</p>
+    </div>
+    <div class="layout">
+      <div class="text">
+        <h2>Что это за инструмент</h2>
+        <p>Домбра — двухструнный щипковый инструмент с длинным ладовым грифом. Она сопровождает песни и эпос, а на ней же исполняют кюи — инструментальные пьесы, в которых музыка рассказывает историю без слов.</p>
+
+        <h2>Происхождение</h2>
+        <p>Инструменты такого типа существовали у кочевых народов Евразии с глубокой древности, поэтому назвать точную дату появления домбры невозможно. Свой облик, звучание и репертуар казахская домбра обрела во времена Казахского ханства.</p>
+
+        <h2>Устройство</h2>
+        <p>Корпус выдалбливают из цельного куска дерева или собирают из нескольких частей. Форма овальная или грушевидная, сверху корпус закрыт декой с резонаторным отверстием. Гриф длинный, на нём закреплены лады. Струн две: раньше их делали из жил животных, сегодня чаще используют нейлон. Настраивают домбру обычно в кварту.</p>
+
+        <h2>Манера игры</h2>
+        <p>Различают две основные традиции. Токпе, развитая на западе страны, отличается быстрой ударной техникой с активной работой всей правой руки. Шертпе, распространённая в центральных и восточных регионах, более мелодична и лирична: звук извлекается пальцами. Поэтому у домбры много региональных школ, и опытный слушатель может по манере игры понять, откуда исполнитель.</p>
+
+        <blockquote>Кюй исполняется без слов, но слушатель понимает его историю: в нём слышны и скачка коней, и плач, и радость победы.</blockquote>
+
+        <h2>Роль в культуре</h2>
+        <p>Домбра — символ национальной культуры. Кюи Курмангазы, Даулеткерея, Таттимбета и Дины Нурпеисовой стали классикой, а сам инструмент изучают в музыкальных школах и консерваториях. С 2018 года в Казахстане отмечают День домбры.</p>
+      </div>
+      <aside class="facts">
+        <h3>Коротко</h3>
+        <dl>
+          <div><dt>Тип</dt><dd>Щипковый хордофон</dd></div>
+          <div><dt>Струны</dt><dd>2, настройка — кварта</dd></div>
+          <div><dt>Материал</dt><dd>Дерево, нейлоновые или жильные струны</dd></div>
+          <div><dt>Манеры игры</dt><dd>Шертпе, токпе</dd></div>
+          <div><dt>Известные кюйши</dt><dd>Курмангазы, Даулеткерей, Таттимбет, Дина Нурпеисова</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="pager">
+      <a href="#/zhetygen"><small>← Назад</small><strong>Жетыген</strong></a>
+      <a href="#/kobyz" class="next"><small>Далее →</small><strong>Кобыз</strong></a>
+    </div>
+  </div>
+</main>
+
+<!-- ================= СТРАНИЦА: КОБЫЗ ================= -->
+<main class="page hidden" id="page-kobyz">
+  <div class="container">
+    <a href="#instruments" class="back">← Все инструменты</a>
+    <div class="page-head">
+      <span class="tag">Струнный · смычковый</span>
+      <h1>Кобыз</h1>
+      <p class="intro">Один из древнейших казахских инструментов. Его глубокий, сумрачный звук часто называют голосом самой степи.</p>
+    </div>
+    <div class="layout">
+      <div class="text">
+        <h2>Что это за инструмент</h2>
+        <p>Кобыз — двухструнный смычковый инструмент, который при игре держат вертикально. Звучит он низко, чуть хрипловато, с богатыми шумовыми оттенками.</p>
+
+        <h2>Легенда о Коркыт-ата</h2>
+        <p>Создание кобыза связывают с мудрецом и музыкантом Коркыт-ата. По преданию, он искал способ спастись от смерти, но повсюду видел могилы, которые рыли для людей. Тогда он сел в лодку посреди реки и заиграл на кобызе: пока звучала музыка, смерть не могла к нему подойти.</p>
+        <blockquote>Так кобыз стал символом бессмертия искусства: пока звучит музыка, жив и музыкант.</blockquote>
+
+        <h2>Устройство</h2>
+        <p>Корпус в форме ковша вырезают из дерева, часть его затягивают кожей. Струны и волос для смычка делают из конского волоса, поэтому инструмент называют ещё «кылкобыз» («кыл» — волос). Струны прижимают не к грифу, а ногтями и подушечками пальцев сбоку, а смычок ведут по струнам.</p>
+
+        <h2>Звучание</h2>
+        <p>Кобыз способен передавать самые разные звуки: от протяжной печальной мелодии до подражания голосам птиц, животных и шуму ветра. Поэтому многие кюи для кобыза имеют образный, «картинный» характер.</p>
+
+        <h2>Роль в культуре</h2>
+        <p>Раньше кобыз был связан с шаманами-баксы: считалось, что он помогает общаться с духами и лечит. Позже он стал концертным инструментом. Выдающимся исполнителем и мастером был кюйши Ыкылас Дукенулы, а в XX веке инструмент усовершенствовали для оркестра.</p>
+      </div>
+      <aside class="facts">
+        <h3>Коротко</h3>
+        <dl>
+          <div><dt>Тип</dt><dd>Смычковый хордофон</dd></div>
+          <div><dt>Струны</dt><dd>2 из конского волоса, настройка — квинта</dd></div>
+          <div><dt>Смычок</dt><dd>Дерево и конский волос</dd></div>
+          <div><dt>Связан с</dt><dd>Коркыт-ата, баксы</dd></div>
+          <div><dt>Известный исполнитель</dt><dd>Ыкылас Дукенулы</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="pager">
+      <a href="#/dombra"><small>← Назад</small><strong>Домбра</strong></a>
+      <a href="#/sybyzgy" class="next"><small>Далее →</small><strong>Сыбызгы</strong></a>
+    </div>
+  </div>
+</main>
+
+<!-- ================= СТРАНИЦА: СЫБЫЗГЫ ================= -->
+<main class="page hidden" id="page-sybyzgy">
+  <div class="container">
+    <a href="#instruments" class="back">← Все инструменты</a>
+    <div class="page-head">
+      <span class="tag">Духовой</span>
+      <h1>Сыбызгы</h1>
+      <p class="intro">Продольная флейта с мягким, певучим тембром. Инструмент пастухов и странников, звучащий как голос степного ветра.</p>
+    </div>
+    <div class="layout">
+      <div class="text">
+        <h2>Что это за инструмент</h2>
+        <p>Сыбызгы — деревянная или тростниковая продольная флейта. Она лёгкая и тонкая, поэтому её удобно брать в дорогу и играть, пока пасётся скот.</p>
+
+        <h2>Устройство</h2>
+        <p>Сыбызгы представляет собой длинную трубку с несколькими игровыми отверстиями. Традиционно её делали из полого стебля растения или из дерева. Инструмент открыт с обоих концов: исполнитель направляет струю воздуха на край трубки, как при игре на других продольных флейтах.</p>
+
+        <h2>Звучание и техника</h2>
+        <p>Звук сыбызгы мягкий, певучий, немного приглушённый, будто далёкий. Мелодии получаются плавными и протяжными. Играть на ней непросто: нужно точно управлять дыханием и положением губ, от этого зависит высота и чистота звука.</p>
+        <blockquote>Сыбызгу любят за то, что она умеет «петь» так, как поёт человеческий голос: тихо, протяжно и с оттенками.</blockquote>
+
+        <h2>Роль в культуре</h2>
+        <p>Раньше сыбызгы звучала в степи как сольный пастуший инструмент. Сегодня она используется в оркестрах народных инструментов и в современной музыке, где её необычный тембр выделяется на фоне других инструментов. Многие кюи, созданные для домбры, исполняют и на сыбызгы.</p>
+      </div>
+      <aside class="facts">
+        <h3>Коротко</h3>
+        <dl>
+          <div><dt>Тип</dt><dd>Продольная флейта</dd></div>
+          <div><dt>Материал</dt><dd>Дерево, тростник</dd></div>
+          <div><dt>Звучание</dt><dd>Мягкое, певучее</dd></div>
+          <div><dt>Связан с</dt><dd>Пастушеской традицией</dd></div>
+          <div><dt>Звучит</dt><dd>Сольно, в оркестре</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="pager">
+      <a href="#/kobyz"><small>← Назад</small><strong>Кобыз</strong></a>
+      <a href="#/zhetygen" class="next"><small>Далее →</small><strong>Жетыген</strong></a>
+    </div>
+  </div>
+</main>
+
+<!-- ================= СТРАНИЦА: ЖЕТЫГЕН ================= -->
+<main class="page hidden" id="page-zhetygen">
+  <div class="container">
+    <a href="#instruments" class="back">← Все инструменты</a>
+    <div class="page-head">
+      <span class="tag">Струнный · щипковый</span>
+      <h1>Жетыген</h1>
+      <p class="intro">Древняя казахская арфа-цитра с семью струнами. Её звук чистый, прозрачный и долго не затухает.</p>
+    </div>
+    <div class="layout">
+      <div class="text">
+        <h2>Что это за инструмент</h2>
+        <p>Жетыген — древний казахский струнный инструмент, который можно назвать степной арфой-цитрой. Название происходит от слова «жеты» — «семь»: на инструменте семь струн.</p>
+
+        <h2>Устройство</h2>
+        <p>Корпус жетыгена — длинный деревянный ящик-резонатор продолговатой формы. Струны натянуты вдоль корпуса, а под каждой установлена подвижная подставка. Передвигая подставки, музыкант настраивает инструмент на нужный строй. Раньше струны изготавливали из жил, позже стали использовать металл.</p>
+
+        <h2>Манера игры</h2>
+        <p>Жетыген кладут на колени или ставят перед собой. Исполнитель перебирает струны пальцами обеих рук: одна рука ведёт мелодию, вторая добавляет сопровождение. Звук получается чистым и долго держится, отсюда сходство с арфой.</p>
+        <blockquote>Подвижные подставки позволяют менять строй, поэтому один и тот же инструмент может звучать по-разному.</blockquote>
+
+        <h2>Роль в культуре</h2>
+        <p>Жетыген применяли для сопровождения эпоса и песен, а также как сольный инструмент. В XX веке его возродили и включили в оркестры народных инструментов, где он дополняет звучание домбр и кобызов.</p>
+      </div>
+      <aside class="facts">
+        <h3>Коротко</h3>
+        <dl>
+          <div><dt>Тип</dt><dd>Щипковый хордофон (цитра)</dd></div>
+          <div><dt>Струны</dt><dd>7</dd></div>
+          <div><dt>Особенность</dt><dd>Подвижные подставки под струнами</dd></div>
+          <div><dt>Название</dt><dd>«Жеты» — «семь»</dd></div>
+          <div><dt>Звучание</dt><dd>Чистое, прозрачное</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="pager">
+      <a href="#/sybyzgy"><small>← Назад</small><strong>Сыбызгы</strong></a>
+      <a href="#/dombra" class="next"><small>Далее →</small><strong>Домбра</strong></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">© 2026 · Музыкальные инструменты Казахстана · Сайт создан в информационных целях</div>
+</footer>
+
+<script>
+  (function(){
+    var home = document.getElementById('home');
+    var pages = document.querySelectorAll('.page');
+
+    function route(){
+      var h = location.hash;
+      var isPage = h.indexOf('#/') === 0;
+      var id = isPage ? 'page-' + h.slice(2) : null;
+      var target = id ? document.getElementById(id) : null;
+
+      pages.forEach(function(p){ p.classList.add('hidden'); });
+
+      if(target){
+        home.classList.add('hidden');
+        target.classList.remove('hidden');
+        window.scrollTo(0,0);
+        document.title = target.querySelector('h1').textContent + ' — музыкальные инструменты Казахстана';
+      } else {
+        home.classList.remove('hidden');
+        document.title = 'Музыкальные инструменты Казахстана';
+        var anchor = h && !isPage ? document.querySelector(h) : null;
+        if(anchor){ anchor.scrollIntoView(); } else { window.scrollTo(0,0); }
+      }
+    }
+
+    window.addEventListener('hashchange', route);
+    route();
+  })();
+</script>
+
+</body>
+</html>
